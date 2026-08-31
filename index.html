@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUSINESS LIFE // EMPIRE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="startScreen">
+    <div class="startBg">
+        <div class="sun"></div>
+        <div class="cityBack"></div>
+        <div class="cityFront"></div>
+    </div>
+
+    <div class="startContent">
+        <div class="logoSmall">LIFE • MONEY • RISK • EMPIRE</div>
+        <h1>BUSINESS<br><span>LIFE</span></h1>
+        <p>THE ROAD FROM ZERO TO EMPIRE</p>
+
+        <div class="createBox">
+            <div class="step">NEW LIFE / 01</div>
+            <h2>START YOUR JOURNEY</h2>
+
+            <label>YOUR NAME</label>
+            <input id="playerName" maxlength="18" placeholder="Enter your name">
+
+            <label>COMPANY NAME</label>
+            <input id="companyName" maxlength="22" placeholder="Enter company name">
+
+            <label>STARTING CAREER</label>
+
+            <div class="careerGrid">
+                <button class="career active" data-career="shop">
+                    🏪
+                    <b>SHOP OWNER</b>
+                    <small>Stable income</small>
+                </button>
+
+                <button class="career" data-career="tech">
+                    💻
+                    <b>TECH STARTUP</b>
+                    <small>High risk / high growth</small>
+                </button>
+
+                <button class="career" data-career="factory">
+                    🏭
+                    <b>FACTORY</b>
+                    <small>Strong long-term income</small>
+                </button>
+
+                <button class="career" data-career="restaurant">
+                    🍽️
+                    <b>RESTAURANT</b>
+                    <small>Popular but risky</small>
+                </button>
+            </div>
+
+            <button id="beginGame" class="primary">
+                START NEW LIFE →
+            </button>
+
+            <button id="continueGame" class="continue hidden">
+                CONTINUE SAVED LIFE
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div id="game" class="hidden">
+
+<header>
+    <div class="brand">
+        <span>◆</span> BUSINESS LIFE
+    </div>
+
+    <div class="topMoney">
+        <small>CASH</small>
+        <strong id="cash">₹0</strong>
+    </div>
+
+    <div class="topMoney">
+        <small>NET WORTH</small>
+        <strong id="netWorth">₹0</strong>
+    </div>
+
+    <div class="dateBox">
+        <small id="dayName">MONDAY</small>
+        <strong id="date">DAY 1</strong>
+    </div>
+
+    <button id="settingsBtn">⚙</button>
+</header>
+
+
+<main>
+
+<section id="world">
+
+    <div class="sky">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+    </div>
+
+    <div class="city">
+
+        <div class="road">
+            <div class="roadLine"></div>
+            <div class="roadLine second"></div>
+        </div>
+
+        <div class="building home">
+            <div class="buildingSign">HOME</div>
+            <div class="windows">
+                <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="door"></div>
+        </div>
+
+        <div class="building bank">
+            <div class="buildingSign">BANK</div>
+            <div class="bankIcon">₹</div>
+            <button class="worldButton" data-open="loans">LOANS</button>
+        </div>
+
+        <div class="building marketBuilding">
+            <div class="buildingSign">MARKET</div>
+            <div class="marketIcon">📈</div>
+            <button class="worldButton" data-open="market">MARKET</button>
+        </div>
+
+        <div class="building office">
+            <div class="buildingSign" id="worldCompany">YOUR COMPANY</div>
+            <div class="officeWindows">
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+            </div>
+            <button class="worldButton" data-open="business">ENTER</button>
+        </div>
+
+        <div id="player">
+            <div class="playerShadow"></div>
+            <div class="playerBody"></div>
+            <div class="playerHead"></div>
+            <div class="playerName"></div>
+        </div>
+
+        <div class="car car1">🚕</div>
+        <div class="car car2">🚙</div>
+
+    </div>
+
+    <div class="worldMessage" id="worldMessage">
+        Welcome to your new life.
+    </div>
+
+    <div class="miniStats">
+        <div>
+            <span>HEALTH</span>
+            <b id="health">100%</b>
+        </div>
+        <div>
+            <span>HAPPINESS</span>
+            <b id="happiness">80%</b>
+        </div>
+        <div>
+            <span>REPUTATION</span>
+            <b id="reputation">50%</b>
+        </div>
+    </div>
+
+    <div class="movement">
+        <button data-move="up">▲</button>
+        <div>
+            <button data-move="left">◀</button>
+            <button data-move="down">▼</button>
+            <button data-move="right">▶</button>
+        </div>
+    </div>
+
+</section>
+
+
+<aside id="panel">
+
+    <div class="profile">
+
+        <div class="avatar">CEO</div>
+
+        <div>
+            <small>PLAYER</small>
+            <h2 id="profileName">PLAYER</h2>
+            <span id="profileCompany">COMPANY</span>
+        </div>
+
+        <div class="level">
+            LV <b id="level">1</b>
+        </div>
+
+    </div>
+
+
+    <nav>
+        <button class="tab active" data-tab="homeTab">HOME</button>
+        <button class="tab" data-tab="businessTab">BUSINESS</button>
+        <button class="tab" data-tab="loansTab">BANK</button>
+        <button class="tab" data-tab="marketTab">MARKET</button>
+        <button class="tab" data-tab="lifeTab">LIFE</button>
+    </nav>
+
+
+    <!-- HOME -->
+
+    <section class="page active" id="homeTab">
+
+        <div class="welcomeCard">
+            <small>DAILY BRIEFING</small>
+            <h2 id="briefTitle">Good morning, CEO.</h2>
+            <p id="briefText">
+                Build your first source of income.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <small>DAILY INCOME</small>
+                <b id="dailyIncome">₹0</b>
+            </div>
+
+            <div class="card">
+                <small>DAILY EXPENSE</small>
+                <b id="dailyExpense">₹0</b>
+            </div>
+
+            <div class="card">
+                <small>DEBT</small>
+                <b id="debt">₹0</b>
+            </div>
+
+            <div class="card">
+                <small>EMPLOYEES</small>
+                <b id="employeeCount">0</b>
+            </div>
+
+        </div>
+
+        <div class="event">
+            <small>NEWS</small>
+            <h3 id="eventTitle">CITY NEWS</h3>
+            <p id="eventText">The city economy is calm today.</p>
+        </div>
+
+        <button id="nextDay" class="nextDay">
+            END DAY →
+        </button>
+
+        <div class="missionBox">
+            <small>CURRENT OBJECTIVE</small>
+            <h3 id="missionTitle">BUILD YOUR FIRST BUSINESS</h3>
+            <p id="missionProgress">Progress: 0 / 1</p>
+            <div class="progress">
+                <i id="missionBar"></i>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- BUSINESS -->
+
+    <section class="page" id="businessTab">
+
+        <div class="sectionHead">
+            <h2>YOUR EMPIRE</h2>
+            <p>Buy businesses, manage workers and survive the market.</p>
+        </div>
+
+        <div id="businessList"></div>
+
+        <h3 class="subTitle">AVAILABLE BUSINESSES</h3>
+
+        <div id="availableBusinesses"></div>
+
+    </section>
+
+
+    <!-- LOANS -->
+
+    <section class="page" id="loansTab">
+
+        <div class="sectionHead">
+            <h2>BANK</h2>
+            <p>Borrow money to grow faster — but debt has consequences.</p>
+        </div>
+
+        <div class="loanSummary">
+            <span>CURRENT DEBT</span>
+            <b id="loanDebt">₹0</b>
+            <small>Interest: <b id="interestRate">8%</b> / month</small>
+        </div>
+
+        <h3 class="subTitle">BORROW MONEY</h3>
+
+        <div class="loanGrid">
+            <button class="loan" data-loan="100000">
+                <b>₹1,00,000</b>
+                <small>Small loan</small>
+            </button>
+
+            <button class="loan" data-loan="500000">
+                <b>₹5,00,000</b>
+                <small>Business loan</small>
+            </button>
+
+            <button class="loan" data-loan="1000000">
+                <b>₹10,00,000</b>
+                <small>Expansion loan</small>
+            </button>
+
+            <button class="loan" data-loan="2500000">
+                <b>₹25,00,000</b>
+                <small>Corporate loan</small>
+            </button>
+        </div>
+
+        <div class="loanWarning">
+            ⚠ Loans are fictional game mechanics.
+            Borrowing increases your debt and monthly interest.
+        </div>
+
+        <button id="repayLoan" class="repay">
+            REPAY ₹50,000
+        </button>
+
+        <div class="loanHistory" id="loanHistory"></div>
+
+    </section>
+
+
+    <!-- MARKET -->
+
+    <section class="page" id="marketTab">
+
+        <div class="sectionHead">
+            <h2>GLOBAL MARKET</h2>
+            <p>Prices move every day. Buy or sell using game money.</p>
+        </div>
+
+        <div class="marketWarning">
+            GAME ECONOMY ONLY — NOT REAL INVESTMENT
+        </div>
+
+        <div id="stocks"></div>
+
+        <div class="tradePanel">
+
+            <select id="stockSelect">
+                <option value="TECH">TECH</option>
+                <option value="AUTO">AUTO</option>
+                <option value="ENERGY">ENERGY</option>
+                <option value="FOOD">FOOD</option>
+            </select>
+
+            <input id="stockAmount" type="number" min="1" value="1">
+
+            <button id="buyStock">BUY</button>
+            <button id="sellStock">SELL</button>
+
+        </div>
+
+        <div id="portfolio"></div>
+
+    </section>
+
+
+    <!-- LIFE -->
+
+    <section class="page" id="lifeTab">
+
+        <div class="sectionHead">
+            <h2>YOUR LIFE</h2>
+            <p>Your decisions affect more than money.</p>
+        </div>
+
+        <div class="lifeCard">
+            <span>❤️ HEALTH</span>
+            <div class="lifeBar"><i id="healthBar"></i></div>
+        </div>
+
+        <div class="lifeCard">
+            <span>😊 HAPPINESS</span>
+            <div class="lifeBar"><i id="happyBar"></i></div>
+        </div>
+
+        <div class="lifeActions">
+
+            <button id="rest">
+                🛌 REST
+                <small>Cost ₹500</small>
+            </button>
+
+            <button id="workHard">
+                💼 WORK HARD
+                <small>+XP / -HAPPINESS</small>
+            </button>
+
+            <button id="advertise">
+                📢 ADVERTISE
+                <small>Cost ₹10,000</small>
+            </button>
+
+            <button id="network">
+                🤝 NETWORK
+                <small>Cost ₹2,000</small>
+            </button>
+
+        </div>
+
+        <div class="achievements">
+            <h3>ACHIEVEMENTS</h3>
+            <div id="achievementList"></div>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <span>BUSINESS LIFE v4.0</span>
+        <button id="saveBtn">SAVE</button>
+        <button id="settingsBottom">SETTINGS</button>
+    </footer>
+
+</aside>
+
+</main>
+</div>
+
+
+<!-- SETTINGS -->
+
+<div id="settings" class="modal hidden">
+
+    <div class="modalBox">
+
+        <button class="close" id="closeSettings">×</button>
+
+        <small>SYSTEM</small>
+        <h2>SETTINGS</h2>
+
+        <div class="setting">
+            <span>AUTO SAVE</span>
+            <button id="autoSave">ON</button>
+        </div>
+
+        <div class="setting">
+            <span>ANIMATIONS</span>
+            <button id="animations">ON</button>
+        </div>
+
+        <button id="manualSave" class="modalButton">
+            SAVE GAME
+        </button>
+
+        <div class="danger">
+            <h3>DANGER ZONE</h3>
+            <p>Resetting deletes your current empire.</p>
+            <button id="resetBtn">RESET ACCOUNT</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RESET -->
+
+<div id="resetModal" class="modal hidden">
+
+    <div class="modalBox confirm">
+
+        <div class="warningIcon">!</div>
+
+        <h2>RESET YOUR LIFE?</h2>
+
+        <p>
+            All businesses, money, employees,
+            loans, investments, achievements and
+            progress will be deleted.
+        </p>
+
+        <button id="cancelReset">CANCEL</button>
+        <button id="confirmReset" class="dangerButton">
+            RESET EVERYTHING
+        </button>
+
+    </div>
+
+</div>
+
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
